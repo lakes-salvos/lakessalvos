@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recruits Lakes Youth</title>
+<meta name="claude:search" content="A sign-up page for a Wednesday afternoon youth program for school years 5 to 10. It gives the day, time and place, a short welcome, and a form for a parent or guardian to register a young person's interest. Bold black and coral street-style design with a blackletter R logo.">
+<meta name="description" content="Recruits Lakes Youth: Wednesdays 3:30–5:30pm during school terms for Years 5–10 at Lakes Salvos, starting Term 1, 2027. Register your interest.">
+<meta name="theme-color" content="#ff3b3b">
+<link rel="icon" type="image/png" href="../img/r.png">
+<link rel="apple-touch-icon" href="../img/r.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@125,700;125,800;125,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat, welcoming, a bit street — speaks to parents and their kids.
+   IDEA: the Recruits prospectus cover, as a one-page sign-up.
+   PICTURE: big white blackletter R on a coral field, then a black stamp with the name.
+   COLOUR and TYPE: coral #ff3b3b, near-black #0d0d0d, off-white #f4f3ef; Archivo wide black + Inter.
+   LAYOUT: single column, max 640px, details card, then the form. */
+:root{color-scheme:dark;--k:#0d0d0d;--coral:#ff3b3b;--off:#f4f3ef;--card:#161616;--line:#333;--soft:#cfccc5}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:var(--off);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.rx{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.tbc{font-style:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.rh{background:var(--coral);padding:calc(env(safe-area-inset-top) + 40px) 0 0;text-align:center;overflow:hidden}
+.rh img{width:min(62vw,280px);height:auto;display:block;margin:0 auto;filter:brightness(0) invert(1) drop-shadow(0 10px 0 #0002)}
+.stamp{background:var(--k);margin-top:36px;padding:28px 0 6px;text-align:left}
+.stamp h1{font-size:clamp(34px,10.5vw,58px)}
+.lbl{font:700 11px/1 Archivo,sans-serif;font-stretch:125%;color:var(--coral);letter-spacing:.32em;text-transform:uppercase;margin-top:16px}
+</style>
+<header class="rh">
+  <img src="../img/r.png" alt="Recruits">
+  <div class="stamp"><div class="wrap">
+    <h1 class="rx">Recruits<br>Lakes Youth</h1>
+    <div class="lbl">Launching Term 1, 2027</div>
+  </div></div>
+</header>
+
+<style>
+.facts{display:grid;gap:1px;background:#2a2a2a;border-radius:16px;overflow:hidden;margin:24px 0}
+.facts div{background:var(--card);padding:15px 18px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline}
+.facts small{font:700 11px/1.2 Archivo,sans-serif;font-stretch:125%;color:var(--coral);letter-spacing:.14em;text-transform:uppercase}
+.facts b{font-weight:600;font-size:16px}
+.lead{font-size:17px;color:var(--soft)}
+h2.rx{font-size:clamp(24px,7vw,34px);margin:34px 0 10px}
+</style>
+<main class="wrap">
+  <div class="facts">
+    <div><small>When</small><b>Wednesdays (during school terms)</b></div>
+    <div><small>Time</small><b>3:30–5:30pm</b></div>
+    <div><small>Where</small><b>Lakes Salvos, 156 Bay Road, Bolton Point</b></div>
+    <div><small>Who</small><b>Years 5–10</b></div>
+    <div><small>Starts</small><b>Term 1, 2027</b></div>
+  </div>
+  <p class="lead">Recruits Lakes Youth is a new Wednesday afternoon program (3:30–5:30pm) for Years 5–10 at Lakes Salvos, starting Term 1, 2027. We don’t do boring: expect food, fun, friends and plenty of laughs.</p>
+  <p class="lead">We’re a church, and faith is part of who we are, so along the way we’ll explore big questions about life, purpose and Jesus in a way that’s relaxed, welcoming and open to everyone, whatever their background or beliefs. Leave your details and we’ll keep you in the loop.</p>
+
+<style>
+form{display:grid;gap:16px;margin:20px 0 10px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px/1.3 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--off);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-weight:400;font-size:14px;color:#bdbab3;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--coral);flex:none;margin:0}
+.chk:has(input:checked){border-color:var(--coral)}
+.sub{font:700 13px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.14em;color:var(--coral);margin:12px 0 -6px}
+.opt{color:#9d9a94;font-weight:400}
+.go{appearance:none;border:0;background:var(--coral);color:#fff;font:900 17px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;height:54px;border-radius:14px;cursor:pointer}
+.err{color:#ffb4a8;font-size:14px;min-height:1em;margin:0}
+.done{display:none;background:var(--card);border:1.5px solid var(--coral);border-radius:16px;padding:22px;margin:20px 0}
+.prev{font-size:13px;color:var(--coral);margin-top:10px}
+a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.foot{padding:30px 0 calc(30px + env(safe-area-inset-bottom));color:#8f8c86;font-size:13px}
+</style>
+  <h2 class="rx">Register interest</h2>
+  <form id="fYouth" novalidate data-subject="Recruits – Youth enquiry">
+    <div class="sub">Young person</div>
+    <label>Name<input name="youth_name" required></label>
+    <label>School year in 2027
+      <select name="school_year" required><option value="">Choose…</option><option>Year 5</option><option>Year 6</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option></select>
+    </label>
+    <div class="sub">Parent or guardian</div>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Anything we should know? <span class="opt">(optional)</span><textarea name="message"></textarea></label>
+    <label class="chk"><input type="checkbox" name="consent" required>I’m the parent or guardian and I’m happy for Lakes Salvos to contact me about Recruits.</label>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+    <p class="err" aria-live="polite"></p>
+    <button class="go" type="submit">I’m interested</button>
+  </form>
+  <div class="done" role="status"><h3 class="rx" style="font-size:22px">You’re in, <span class="who"></span>.</h3><p>Thanks! We’ll be in touch with everything you need before Term 1.</p><p class="prev"></p></div>
+  <div class="foot">Recruits Lakes Youth is part of Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div>
+</main>
+
+<script src="../config.js"></script>
+<script>
+{
+const KEY=(window.WEB3FORMS_KEY||'').trim();
+const f=document.getElementById('fYouth'),err=f.querySelector('.err'),done=f.nextElementSibling;
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); err.textContent='';
+  const fd=new FormData(f);
+  if(fd.get('botcheck'))return;
+  const need=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
+  if(need){err.textContent=need.type==='checkbox'?'Please tick the consent box so we can contact you.':'Please fill in the required details.';need.focus();return}
+  if(!fd.get('mobile').trim()&&!fd.get('email').trim()){err.textContent='Please add a mobile or an email so we can reach you.';f.querySelector('[name=mobile]').focus();return}
+  const data={access_key:KEY,subject:f.dataset.subject,from_name:'Recruits Lakes Youth website'};
+  for(const [k,v] of fd.entries()){if(k!=='botcheck')data[k]=v}
+  const btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
+  let sent=false;
+  if(KEY){
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));sent=r.ok&&j.success!==false}catch(x){}
+    if(!sent){err.textContent='Sorry, that didn’t send. Please check your connection and try again.';btn.disabled=false;btn.textContent='Try again';return}
+  }
+  done.querySelector('.who').textContent=fd.get('youth_name').trim().split(' ')[0];
+  done.querySelector('.prev').textContent=sent?'':'Preview only: this form isn’t connected to the inbox yet, so nothing was sent.';
+  f.style.display='none'; done.style.display='block'; done.scrollIntoView({block:'center'});
+});
+}
+</script>
+</body>
+</html>

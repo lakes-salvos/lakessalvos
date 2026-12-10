@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas at Lakes Salvos songbook</title>
 <meta name="claude:search" content="A phone-friendly digital songbook for a community Christmas carols night. Visitors see the welcome and run sheet, tap through carol lyrics in large text, read the Christmas story, and fill in short connect and youth-group interest forms. Festive deep red with gold and a garland header; the youth section switches to a black and coral street-style look. Works like a simple event app or digital order of service.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a00c16">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carols">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Archivo:wdth,wght@125,800;125,900&display=swap" rel="stylesheet">
 <style>
@@ -270,6 +278,38 @@ body.yt .tabs{background:#0d0d0df2;border-color:#262626}
   <a href="#youth" data-v="youth"><svg viewBox="0 0 24 24"><path d="M5 20V8a4 4 0 0 1 4-4h4a4 4 0 0 1 0 8H9l7 8"/></svg>Youth</a>
 </div></nav>
 
+<!-- ============ SAVE TO HOME SCREEN ============ -->
+<style>
+.inst [hidden]{display:none!important}
+.inst{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;padding:0 12px 12px;transform:translateY(130%);transition:transform .35s ease;pointer-events:none}
+.inst.on{transform:none;pointer-events:auto}
+.inst .box{max-width:616px;margin:0 auto;background:var(--cream);color:#2a0a0c;border-radius:20px;padding:18px 18px 16px;box-shadow:0 12px 40px #000a;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;align-items:start;position:relative}
+.inst img{width:56px;height:56px;border-radius:14px;grid-row:span 2}
+.inst h3{font-size:18px;font-weight:900;padding-right:34px}
+.inst p{margin:2px 0 0;font-size:14.5px;color:#5b3a36}
+.inst .acts{grid-column:1/-1;display:flex;gap:10px;margin-top:12px}
+.inst .add{flex:1;appearance:none;border:0;background:var(--red);color:#fff;font:800 16px/1 Montserrat,sans-serif;height:48px;border-radius:12px;cursor:pointer}
+.inst .x{position:absolute;top:10px;right:10px;appearance:none;border:0;background:#2a0a0c14;color:#2a0a0c;width:36px;height:36px;border-radius:99px;font-size:20px;line-height:1;cursor:pointer}
+.inst ol{grid-column:1/-1;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.inst li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;background:#fff;border-radius:12px;padding:10px 12px}
+.inst li i{font-style:normal;font:900 14px/1 Montserrat,sans-serif;color:#fff;background:var(--red);width:24px;height:24px;border-radius:99px;display:grid;place-items:center;flex:none}
+.inst li svg{width:22px;height:22px;flex:none;stroke:#0a6cff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="inst" id="inst" role="dialog" aria-label="Save the songbook to your home screen">
+  <div class="box">
+    <img src="img/apple-touch-icon.png" alt="">
+    <h3>Save the songbook</h3>
+    <p>Add it to your home screen. It opens like an app and works even with patchy reception.</p>
+    <button class="x" type="button" aria-label="Close">×</button>
+    <div class="acts" id="instA" hidden><button class="add" type="button">Add to home screen</button></div>
+    <ol id="instI" hidden>
+      <li><i>1</i>Tap the Share button <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></li>
+      <li><i>2</i>Choose “Add to Home Screen”</li>
+    </ol>
+  </div>
+</div>
+
+<script src="config.js"></script>
 <script>
 {
 // ---- Run sheet (times are 24h for the "on now" check) ----
@@ -315,7 +355,7 @@ const SONGS=[
 ];
 
 // ---- Form delivery via Web3Forms: paste the access key for the shared inbox here ----
-const WEB3FORMS_KEY='';
+const WEB3FORMS_KEY=(window.WEB3FORMS_KEY||'').trim();
 const FORM_ENDPOINT=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -391,6 +431,23 @@ function wire(f){
   });
 }
 wire($('#fConnect')); wire($('#fYouth'));
+
+// ---- Save to home screen ----
+const inst=$('#inst'),KEY='sb-install-dismissed';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let seen=false; try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+const show=mode=>{if(standalone||seen||inst.classList.contains('on'))return;$(mode==='android'?'#instA':'#instI').hidden=false;inst.classList.add('on')};
+const hide=()=>{inst.classList.remove('on');seen=true;try{localStorage.setItem(KEY,'1')}catch(e){}};
+inst.querySelector('.x').onclick=hide;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;setTimeout(()=>show('android'),2500)});
+inst.querySelector('.add').onclick=async()=>{if(!deferred)return hide();deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hide()};
+addEventListener('appinstalled',hide);
+if(ios&&!standalone&&!seen)setTimeout(()=>show('ios'),2500);
+
+// ---- Offline support ----
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
