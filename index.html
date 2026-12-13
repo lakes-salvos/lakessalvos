@@ -331,8 +331,10 @@ function parseSongs(txt){
     const line=raw.replace(/\s+$/,'');
     if(line.trim().startsWith('//'))continue;
     if(line.startsWith('## ')){close();part={label:line.slice(3).trim(),lines:[]};continue}
+    const tag=line.trim().match(/^\[(.+)\]$/);if(tag&&song){close();part={label:tag[1].trim(),lines:[]};continue}
     if(line.startsWith('# ')){close();lastChorus='';song={title:line.slice(2).trim(),by:'',parts:[]};song.id=slug(song.title);out.push(song);continue}
     if(line.startsWith('> ')&&song&&!part){song.by=line.slice(2).trim();continue}
+    if(song&&!part){if(!line.trim())continue;part={label:'',lines:[]}}
     if(part)part.lines.push(line);
   }
   close();return out;
@@ -373,7 +375,7 @@ function showSong(id){
   const s=SONGS[i],p=SONGS[i-1],n=SONGS[i+1];
   $('#songTop').textContent=s.title;
   $('#song').innerHTML=`<div class="meta">Carol ${i+1} of ${SONGS.length}</div><h2>${esc(s.title)}</h2>${s.by?`<div class="note">${esc(s.by)}</div>`:''}
-  <div class="lyr">${s.parts.length?s.parts.map(pt=>`<div class="part${pt.ch?' ch':''}"><div class="lab">${esc(pt.label)}</div><p>${esc(pt.text)}</p></div>`).join(''):'<p class="soon">Words coming soon. Sing along with Amanda &amp; Leah!</p>'}</div>
+  <div class="lyr">${s.parts.length?s.parts.map(pt=>`<div class="part${pt.ch?' ch':''}">${pt.label?`<div class="lab">${esc(pt.label)}</div>`:''}<p>${esc(pt.text)}</p></div>`).join(''):'<p class="soon">Words coming soon. Sing along with Amanda &amp; Leah!</p>'}</div>
   <div class="pn">${p?`<a href="#song-${p.id}"><small>‹ Previous</small><b>${esc(p.title)}</b></a>`:''}${n?`<a class="nx" href="#song-${n.id}"><small>Next ›</small><b>${esc(n.title)}</b></a>`:''}</div>`;
   return true;
 }
