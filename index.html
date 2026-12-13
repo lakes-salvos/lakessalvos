@@ -133,6 +133,7 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0;t
 .part .lab{font:700 12px/1 Inter,sans-serif;color:var(--gold);margin-bottom:8px;letter-spacing:.02em}
 .part p{margin:0;white-space:pre-line}
 .part.ch p{font-style:italic;padding-left:.9em;color:#ffe9d6}
+.soon{font-size:18px;color:var(--soft);margin:26px 0;padding:18px;border:1px dashed var(--line);border-radius:14px}
 .pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:28px 0 10px}
 .pn a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:64px}
 .pn a small{display:block;color:var(--gold);font-size:12px;font-weight:700}
@@ -142,8 +143,7 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0;t
 <section class="view" id="v-songs">
   <div class="top"><div class="wrap"><h1>Carols</h1></div></div>
   <div class="wrap">
-    <p class="note" style="margin-top:16px">Sample song order. Swap in the final list.</p>
-    <ol class="list" id="songlist"></ol>
+        <ol class="list" id="songlist"></ol>
   </div>
 </section>
 <section class="view" id="v-song">
@@ -319,40 +319,24 @@ const RUN=[
   {t:'7:30',h:19,m:30,title:'Carols at Sunset with Amanda & Leah',d:'Tap a carol to open the words.',songs:true},
   {t:'8:30',h:20,m:30,title:'Close & Merry Christmas',d:'Finish time to confirm.',end:true}
 ];
-// ---- Songs (public-domain carols as sample content) ----
-const SONGS=[
- {id:'joy-to-the-world',title:'Joy to the World',by:'Isaac Watts',parts:[
-  ['Verse 1','Joy to the world, the Lord is come!\nLet earth receive her King;\nLet every heart prepare Him room,\nAnd heaven and nature sing,\nAnd heaven and nature sing,\nAnd heaven, and heaven, and nature sing.'],
-  ['Verse 2','Joy to the earth, the Saviour reigns!\nLet men their songs employ;\nWhile fields and floods, rocks, hills and plains\nRepeat the sounding joy,\nRepeat the sounding joy,\nRepeat, repeat, the sounding joy.'],
-  ['Verse 3','He rules the world with truth and grace,\nAnd makes the nations prove\nThe glories of His righteousness,\nAnd wonders of His love,\nAnd wonders of His love,\nAnd wonders, wonders, of His love.']]},
- {id:'away-in-a-manger',title:'Away in a Manger',by:'Traditional',parts:[
-  ['Verse 1','Away in a manger, no crib for a bed,\nThe little Lord Jesus laid down His sweet head.\nThe stars in the bright sky looked down where He lay,\nThe little Lord Jesus asleep on the hay.'],
-  ['Verse 2','The cattle are lowing, the baby awakes,\nBut little Lord Jesus no crying He makes.\nI love Thee, Lord Jesus! Look down from the sky\nAnd stay by my side until morning is nigh.'],
-  ['Verse 3','Be near me, Lord Jesus, I ask Thee to stay\nClose by me forever, and love me, I pray.\nBless all the dear children in Thy tender care,\nAnd fit us for heaven to live with Thee there.']]},
- {id:'jingle-bells',title:'Jingle Bells',by:'James Lord Pierpont',chorus:'Jingle bells, jingle bells,\nJingle all the way!\nOh what fun it is to ride\nIn a one-horse open sleigh, hey!\nJingle bells, jingle bells,\nJingle all the way!\nOh what fun it is to ride\nIn a one-horse open sleigh!',parts:[
-  ['Verse 1','Dashing through the snow\nIn a one-horse open sleigh,\nO’er the fields we go,\nLaughing all the way.\nBells on bobtail ring,\nMaking spirits bright;\nWhat fun it is to ride and sing\nA sleighing song tonight!'],'C']},
- {id:'hark-the-herald',title:'Hark! The Herald Angels Sing',by:'Charles Wesley',chorus:'Hark! the herald angels sing,\n“Glory to the newborn King!”',parts:[
-  ['Verse 1','Hark! the herald angels sing,\n“Glory to the newborn King;\nPeace on earth, and mercy mild,\nGod and sinners reconciled!”\nJoyful, all ye nations rise,\nJoin the triumph of the skies;\nWith th’angelic host proclaim,\n“Christ is born in Bethlehem!”'],'C',
-  ['Verse 2','Christ, by highest heaven adored;\nChrist, the everlasting Lord;\nLate in time behold Him come,\nOffspring of a virgin’s womb.\nVeiled in flesh the Godhead see;\nHail th’incarnate Deity,\nPleased as man with man to dwell,\nJesus, our Emmanuel.'],'C',
-  ['Verse 3','Hail the heaven-born Prince of Peace!\nHail the Sun of Righteousness!\nLight and life to all He brings,\nRisen with healing in His wings.\nMild He lays His glory by,\nBorn that man no more may die,\nBorn to raise the sons of earth,\nBorn to give them second birth.'],'C']},
- {id:'deck-the-halls',title:'Deck the Halls',by:'Traditional Welsh',parts:[
-  ['Verse 1','Deck the halls with boughs of holly,\nFa la la la la, la la la la.\n’Tis the season to be jolly,\nFa la la la la, la la la la.\nDon we now our gay apparel,\nFa la la, la la la, la la la.\nTroll the ancient Yuletide carol,\nFa la la la la, la la la la.'],
-  ['Verse 2','See the blazing Yule before us,\nFa la la la la, la la la la.\nStrike the harp and join the chorus,\nFa la la la la, la la la la.\nFollow me in merry measure,\nFa la la, la la la, la la la.\nWhile I tell of Yuletide treasure,\nFa la la la la, la la la la.'],
-  ['Verse 3','Fast away the old year passes,\nFa la la la la, la la la la.\nHail the new, ye lads and lasses,\nFa la la la la, la la la la.\nSing we joyous, all together,\nFa la la, la la la, la la la.\nHeedless of the wind and weather,\nFa la la la la, la la la la.']]},
- {id:'o-come-all-ye-faithful',title:'O Come, All Ye Faithful',by:'Trans. Frederick Oakeley',chorus:'O come, let us adore Him,\nO come, let us adore Him,\nO come, let us adore Him,\nChrist the Lord.',parts:[
-  ['Verse 1','O come, all ye faithful,\nJoyful and triumphant,\nO come ye, O come ye to Bethlehem;\nCome and behold Him,\nBorn the King of angels:'],'C',
-  ['Verse 2','Sing, choirs of angels,\nSing in exultation;\nSing, all ye citizens of heaven above!\nGlory to God,\nGlory in the highest:'],'C',
-  ['Verse 3','Yea, Lord, we greet Thee,\nBorn this happy morning;\nJesus, to Thee be glory given;\nWord of the Father,\nNow in flesh appearing:'],'C']},
- {id:'silent-night',title:'Silent Night',by:'Joseph Mohr, trans. John Young',parts:[
-  ['Verse 1','Silent night, holy night!\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.'],
-  ['Verse 2','Silent night, holy night!\nShepherds quake at the sight;\nGlories stream from heaven afar,\nHeavenly hosts sing Alleluia!\nChrist the Saviour is born,\nChrist the Saviour is born!'],
-  ['Verse 3','Silent night, holy night!\nSon of God, love’s pure light\nRadiant beams from Thy holy face\nWith the dawn of redeeming grace,\nJesus, Lord, at Thy birth,\nJesus, Lord, at Thy birth.']]},
- {id:'we-wish-you',title:'We Wish You a Merry Christmas',by:'Traditional',chorus:'Good tidings we bring\nTo you and your kin;\nWe wish you a merry Christmas\nAnd a happy New Year!',parts:[
-  ['Verse 1','We wish you a merry Christmas,\nWe wish you a merry Christmas,\nWe wish you a merry Christmas\nAnd a happy New Year!'],'C',
-  ['Verse 2','Now bring us some figgy pudding,\nNow bring us some figgy pudding,\nNow bring us some figgy pudding,\nAnd bring some out here!'],'C',
-  ['Verse 3','We won’t go until we get some,\nWe won’t go until we get some,\nWe won’t go until we get some,\nSo bring some out here!'],'C',
-  ['Verse 1 (again)','We wish you a merry Christmas,\nWe wish you a merry Christmas,\nWe wish you a merry Christmas\nAnd a happy New Year!']]}
-];
+// ---- Songs: loaded from songs.txt (edit that file to change words or order) ----
+let SONGS=[];
+const slug=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function parseSongs(txt){
+  const out=[];let song=null,part=null,lastChorus='';
+  const close=()=>{if(part&&song){const body=part.lines.join('\n').trim();
+    if(/^chorus/i.test(part.label)){if(body)lastChorus=body;const t=body||lastChorus;if(t)song.parts.push({label:part.label,text:t,ch:true})}
+    else if(body)song.parts.push({label:part.label,text:body,ch:false})}part=null};
+  for(const raw of txt.split(/\r?\n/)){
+    const line=raw.replace(/\s+$/,'');
+    if(line.trim().startsWith('//'))continue;
+    if(line.startsWith('## ')){close();part={label:line.slice(3).trim(),lines:[]};continue}
+    if(line.startsWith('# ')){close();lastChorus='';song={title:line.slice(2).trim(),by:'',parts:[]};song.id=slug(song.title);out.push(song);continue}
+    if(line.startsWith('> ')&&song&&!part){song.by=line.slice(2).trim();continue}
+    if(part)part.lines.push(line);
+  }
+  close();return out;
+}
 
 // ---- Form delivery via Web3Forms: paste the access key for the shared inbox here ----
 const WEB3FORMS_KEY=(window.WEB3FORMS_KEY||'').trim();
@@ -362,17 +346,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=s=>document.querySelector(s);
 
 // Run sheet
+function renderRun(){
 const orderHTML=SONGS.map(s=>`<a href="#song-${s.id}">${esc(s.title)}</a>`).join('');
 $('#run').innerHTML=RUN.map((r,i)=>`<li data-i="${i}"><div class="t">${r.t}<small>pm</small></div><div><h3>${esc(r.title)}<span class="now">On now</span>${r.end?' <i class="tbc">TBC</i>':''}</h3><p>${esc(r.d)}</p></div>${r.songs?`<div class="order">${orderHTML}</div>`:''}</li>`).join('');
+live();
+}
 function live(){
   const n=new Date(); if(n.getFullYear()!==2026||n.getMonth()!==11||n.getDate()!==20)return;
   const mins=n.getHours()*60+n.getMinutes();
   document.querySelectorAll('#run>li').forEach((li,i)=>{const a=RUN[i].h*60+RUN[i].m,b=RUN[i+1]?RUN[i+1].h*60+RUN[i+1].m:a+30;li.classList.toggle('live',mins>=a&&mins<b)});
 }
-live(); setInterval(live,60000);
+setInterval(live,60000);
 
 // Song list
-$('#songlist').innerHTML=SONGS.map((s,i)=>`<li><a href="#song-${s.id}"><span class="n">${i+1}</span><span><b>${esc(s.title)}</b><small>${esc(s.by)}</small></span></a></li>`).join('');
+function renderList(){
+$('#songlist').innerHTML=SONGS.map((s,i)=>`<li><a href="#song-${s.id}"><span class="n">${i+1}</span><span><b>${esc(s.title)}</b>${s.by?`<small>${esc(s.by)}</small>`:''}</span></a></li>`).join('');
+}
 
 // Song view
 let size=22; try{size=+localStorage.getItem('sb-size')||22}catch(e){}
@@ -383,8 +372,8 @@ function showSong(id){
   const i=SONGS.findIndex(s=>s.id===id); if(i<0)return false;
   const s=SONGS[i],p=SONGS[i-1],n=SONGS[i+1];
   $('#songTop').textContent=s.title;
-  $('#song').innerHTML=`<div class="meta">Carol ${i+1} of ${SONGS.length}</div><h2>${esc(s.title)}</h2><div class="note">${esc(s.by)}</div>
-  <div class="lyr">${s.parts.map(pt=>pt==='C'?`<div class="part ch"><div class="lab">Chorus</div><p>${esc(s.chorus)}</p></div>`:`<div class="part"><div class="lab">${esc(pt[0])}</div><p>${esc(pt[1])}</p></div>`).join('')}</div>
+  $('#song').innerHTML=`<div class="meta">Carol ${i+1} of ${SONGS.length}</div><h2>${esc(s.title)}</h2>${s.by?`<div class="note">${esc(s.by)}</div>`:''}
+  <div class="lyr">${s.parts.length?s.parts.map(pt=>`<div class="part${pt.ch?' ch':''}"><div class="lab">${esc(pt.label)}</div><p>${esc(pt.text)}</p></div>`).join(''):'<p class="soon">Words coming soon. Sing along with Amanda &amp; Leah!</p>'}</div>
   <div class="pn">${p?`<a href="#song-${p.id}"><small>‹ Previous</small><b>${esc(p.title)}</b></a>`:''}${n?`<a class="nx" href="#song-${n.id}"><small>Next ›</small><b>${esc(n.title)}</b></a>`:''}</div>`;
   return true;
 }
@@ -405,7 +394,12 @@ function route(){
   document.body.classList.toggle('yt',v==='youth');
   window.scrollTo(0,0);
 }
-addEventListener('hashchange',route); route();
+addEventListener('hashchange',route);
+function loadSongs(){
+  fetch('songs.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{SONGS=parseSongs(t);renderRun();renderList();route()})
+  .catch(()=>{renderRun();renderList();route();$('#songlist').innerHTML='<li class="note">The carols couldn’t load. Check your connection and refresh.</li>'});
+}
+route(); loadSongs();
 
 // Forms
 function wire(f){

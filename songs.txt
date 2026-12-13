@@ -1,0 +1,260 @@
+// CAROLS 2026: the words for the songbook, in the order they're sung.
+//
+// How this file works:
+//   # Song title          starts a new song
+//   > Writer / note       optional line under the title (shown small)
+//   ## Verse 1            starts a section (Verse 1, Chorus, Bridge, etc.)
+//   ## Chorus             with nothing under it repeats the last chorus
+//   lines starting //     are notes for the team and never show on the site
+//
+// Songs with no words yet show "Words coming soon" on the site.
+// Paste the words under the section headings, then click "Commit changes".
+
+# Joy to the World
+> Isaac Watts
+
+## Verse 1
+Joy to the world, the Lord is come!
+Let earth receive her King;
+Let every heart prepare Him room,
+And heaven and nature sing,
+And heaven and nature sing,
+And heaven, and heaven, and nature sing.
+
+## Verse 2
+Joy to the earth, the Saviour reigns!
+Let men their songs employ;
+While fields and floods, rocks, hills and plains
+Repeat the sounding joy,
+Repeat the sounding joy,
+Repeat, repeat, the sounding joy.
+
+## Verse 3
+He rules the world with truth and grace,
+And makes the nations prove
+The glories of His righteousness,
+And wonders of His love,
+And wonders of His love,
+And wonders, wonders, of His love.
+
+
+# Jingle Bell Rock
+// Paste the words here, under section headings (## Verse 1, ## Chorus, etc.)
+
+
+# O Come, All Ye Faithful
+> Translated by Frederick Oakeley
+
+## Verse 1
+O come, all ye faithful,
+Joyful and triumphant,
+O come ye, O come ye to Bethlehem;
+Come and behold Him,
+Born the King of angels:
+
+## Chorus
+O come, let us adore Him,
+O come, let us adore Him,
+O come, let us adore Him,
+Christ the Lord.
+
+## Verse 2
+Sing, choirs of angels,
+Sing in exultation;
+Sing, all ye citizens of heaven above!
+Glory to God,
+Glory in the highest:
+
+## Chorus
+
+## Verse 3
+Yea, Lord, we greet Thee,
+Born this happy morning;
+Jesus, to Thee be glory given;
+Word of the Father,
+Now in flesh appearing:
+
+## Chorus
+
+
+# Have Yourself a Merry Little Christmas
+// Paste the words here, under section headings
+
+
+# It’s Beginning to Look a Lot Like Christmas
+// Paste the words here, under section headings
+
+
+# Walking in a Winter Wonderland
+// Paste the words here, under section headings
+
+
+# Jingle Bells / Rudolph the Red-Nosed Reindeer
+
+## Jingle Bells
+Dashing through the snow
+In a one-horse open sleigh,
+O’er the fields we go,
+Laughing all the way.
+Bells on bobtail ring,
+Making spirits bright;
+What fun it is to ride and sing
+A sleighing song tonight!
+
+## Chorus
+Jingle bells, jingle bells,
+Jingle all the way!
+Oh what fun it is to ride
+In a one-horse open sleigh, hey!
+Jingle bells, jingle bells,
+Jingle all the way!
+Oh what fun it is to ride
+In a one-horse open sleigh!
+
+## Rudolph the Red-Nosed Reindeer
+// Paste the Rudolph words here
+
+
+# Santa Claus Is Coming to Town
+// Paste the words here, under section headings
+
+
+# Silent Night
+> Joseph Mohr, translated by John Young
+
+## Verse 1
+Silent night, holy night!
+All is calm, all is bright
+Round yon virgin mother and child.
+Holy infant so tender and mild,
+Sleep in heavenly peace,
+Sleep in heavenly peace.
+
+## Verse 2
+Silent night, holy night!
+Shepherds quake at the sight;
+Glories stream from heaven afar,
+Heavenly hosts sing Alleluia!
+Christ the Saviour is born,
+Christ the Saviour is born!
+
+## Verse 3
+Silent night, holy night!
+Son of God, love’s pure light
+Radiant beams from Thy holy face
+With the dawn of redeeming grace,
+Jesus, Lord, at Thy birth,
+Jesus, Lord, at Thy birth.
+
+
+# O Holy Night / Amazing Grace
+> Translated by John Sullivan Dwight · John Newton
+
+## O Holy Night, verse 1
+O holy night! The stars are brightly shining,
+It is the night of our dear Saviour’s birth.
+Long lay the world in sin and error pining,
+Till He appeared and the soul felt its worth.
+A thrill of hope, the weary world rejoices,
+For yonder breaks a new and glorious morn.
+Fall on your knees! O hear the angel voices!
+O night divine, O night when Christ was born;
+O night divine, O night, O night divine.
+
+## O Holy Night, verse 2
+Truly He taught us to love one another;
+His law is love and His gospel is peace.
+Chains shall He break, for the slave is our brother,
+And in His name all oppression shall cease.
+Sweet hymns of joy in grateful chorus raise we,
+Let all within us praise His holy name.
+Christ is the Lord! O praise His name forever,
+His power and glory evermore proclaim.
+
+## Amazing Grace
+// This is the traditional first verse. If you're singing the modern
+// "My chains are gone" chorus instead, replace these four lines with it.
+Amazing grace! How sweet the sound
+That saved a wretch like me!
+I once was lost, but now am found;
+Was blind, but now I see.
+
+
+# Hark! The Herald Angels Sing
+> Charles Wesley
+
+## Verse 1
+Hark! the herald angels sing,
+“Glory to the newborn King;
+Peace on earth, and mercy mild,
+God and sinners reconciled!”
+Joyful, all ye nations rise,
+Join the triumph of the skies;
+With th’angelic host proclaim,
+“Christ is born in Bethlehem!”
+
+## Chorus
+Hark! the herald angels sing,
+“Glory to the newborn King!”
+
+## Verse 2
+Christ, by highest heaven adored;
+Christ, the everlasting Lord;
+Late in time behold Him come,
+Offspring of a virgin’s womb.
+Veiled in flesh the Godhead see;
+Hail th’incarnate Deity,
+Pleased as man with man to dwell,
+Jesus, our Emmanuel.
+
+## Chorus
+
+## Verse 3
+Hail the heaven-born Prince of Peace!
+Hail the Sun of Righteousness!
+Light and life to all He brings,
+Risen with healing in His wings.
+Mild He lays His glory by,
+Born that man no more may die,
+Born to raise the sons of earth,
+Born to give them second birth.
+
+## Chorus
+
+
+# We Wish You a Merry Christmas
+> Traditional
+
+## Verse 1
+We wish you a merry Christmas,
+We wish you a merry Christmas,
+We wish you a merry Christmas
+And a happy New Year!
+
+## Chorus
+Good tidings we bring
+To you and your kin;
+We wish you a merry Christmas
+And a happy New Year!
+
+## Verse 2
+Now bring us some figgy pudding,
+Now bring us some figgy pudding,
+Now bring us some figgy pudding,
+And bring some out here!
+
+## Chorus
+
+## Verse 3
+We won’t go until we get some,
+We won’t go until we get some,
+We won’t go until we get some,
+So bring some out here!
+
+## Chorus
+
+## Verse 1 (again)
+We wish you a merry Christmas,
+We wish you a merry Christmas,
+We wish you a merry Christmas
+And a happy New Year!
