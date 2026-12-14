@@ -317,12 +317,6 @@ Elephants, boats,
 And kiddie cars too.
 Santa Claus is coming to town!
 
-## Bridge 2
-The kids in girl and boy land,
-Will have a jubilee.
-They're gonna build a toyland town
-All around the Christmas tree.
-
 ## Ending
 You better watch out,
 You better not cry.
@@ -386,6 +380,17 @@ His power and glory evermore proclaim.
 ## Amazing Grace
 // This is the traditional first verse. If you're singing the modern
 // "My chains are gone" chorus instead, replace these four lines with it.
+## Verse 1
+My chains are gone, I've been set free
+My God, my Savior has ransomed me
+And like a flood His mercy reigns
+Unending love, amazing grace
+My chains are gone, I've been set free
+My God, my Savior has ransomed me
+And like a flood His mercy reigns
+Unending love, amazing grace
+
+## Chorus
 Amazing grace! How sweet the sound
 That saved a wretch like me!
 I once was lost, but now am found;
