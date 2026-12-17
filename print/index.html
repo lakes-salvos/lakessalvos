@@ -16,7 +16,7 @@
    COLOUR and TYPE: Christmas red #b80f1a, ink #1d1414, gold #c9962a; Montserrat heavy + Inter. Back cover in the youth coral/black.
    LAYOUT: A5 pages (148.5 x 210 mm), imposed two-up on A4 landscape for a folded booklet. */
 :root{--red:#b80f1a;--ink:#1d1414;--soft:#5d4b48;--gold:#c9962a;--coral:#ff3b3b;--k:#0d0d0d}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{margin:0}
 body{background:#d9d4cf;color:var(--ink);font:10pt/1.32 Inter,system-ui,sans-serif}
 @page{size:297mm 210mm;margin:0}
@@ -56,10 +56,10 @@ body.read #reading{display:grid}body.read #sheets{display:none}
 
 <div class="bar">
   <b>Printed songbook</b>
-  <button class="go" id="printBtn" type="button">Print booklet</button>
+  <button class="go" id="printBtn" type="button">Save as PDF / Print</button>
   <button id="viewBtn" type="button" aria-pressed="false">Show pages in reading order</button>
   <span class="status" id="status">Building the booklet…</span>
-  <div class="how">Print on A4, <b>double-sided, flip on short edge</b>, at <b>actual size / 100%</b>. Then fold each stack of sheets in half and staple on the fold. The words come from songs.txt, so reload this page after any song change before printing.</div>
+  <div class="how"><b>To get the PDF:</b> click the button, set Destination to <b>Save as PDF</b> and click Save. <b>To print:</b> A4, <b>double-sided, flip on short edge</b>, <b>actual size / 100%</b>, then fold each set of sheets in half and staple on the fold. Reload this page after any song change.</div>
 </div>
 
 <div id="sheets"></div>
@@ -117,7 +117,25 @@ body.read #reading{display:grid}body.read #sheets{display:none}
 .cn .foot{position:absolute;left:13mm;right:13mm;bottom:14mm;display:flex;gap:4mm;align-items:center;color:var(--soft);font-size:9pt}
 .cn .foot img{width:12mm;height:auto}
 
-/* youth back cover */
+/* combined back page */
+.bk{padding:0;display:flex;flex-direction:column}
+.bk .wl{padding:11mm 13mm 6mm}
+.bk .wl p{margin:0 0 2mm;font-size:10pt;line-height:1.45;color:var(--soft)}
+.bk h2.ph{font-size:16pt;margin-bottom:2.5mm}
+.qrrow{display:flex;gap:5mm;align-items:flex-start}
+.qrrow p{flex:1;margin:0}
+.qrrow figure{margin:0;width:27mm;flex:none;text-align:center}
+.qrrow img{width:27mm;height:27mm;display:block;background:#fff;padding:1.5mm;border-radius:1.5mm}
+.qrrow figcaption{font:700 7pt/1.25 Inter,sans-serif;margin-top:1.5mm;color:var(--soft)}
+.bk .yb{background:var(--coral);padding:8mm 13mm 9mm;flex:1}
+.bk .yb .ask{font:800 11pt/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#f4f3ef}
+.bk .yb .yr{font:900 22pt/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--k);margin:2mm 0 5mm;letter-spacing:-.02em}
+.bk .yb p{font-size:10pt;line-height:1.45;color:var(--k)}
+.bk .yb figcaption{color:var(--k)}
+.bk .ft{display:flex;align-items:center;gap:3mm;padding:4mm 13mm;font-size:8pt;color:var(--soft);background:#fff}
+.bk .ft img{width:7mm;height:auto}
+
+/* youth back cover (unused) */
 .yb{padding:0;font-family:Inter,sans-serif}
 .yb .top{background:var(--coral);height:112mm;padding:11mm 13mm 0;position:relative}
 .yb .top img{width:24mm;height:auto;display:block}
@@ -150,39 +168,31 @@ body.read #reading{display:grid}body.read #sheets{display:none}
   </div>
 </div></template>
 
-<template id="tContents"><div class="pg ct"><div class="body">
-  <h2>Welcome</h2>
-  <p>We’re so glad you’re here. Tonight is our gift to the community: food, fun and carols together as we celebrate the birth of Jesus.</p>
-  <p>The words to every carol are in this booklet. Sing as loud (or as softly) as you like.</p>
-  <ol id="toc"></ol>
-</div></div></template>
 
-<template id="tConnect"><div class="pg cn"><div class="body">
-  <h2 class="ph">Connect with Lakes</h2>
-  <p>Lakes Salvos is a church community in Bolton Point that’s all about fun, family and faith. Whoever you are, you’re welcome here.</p>
-  <p>If you’d like to:</p>
-  <ul><li>have a chat with someone from Lakes</li><li>be prayed for</li><li>get involved</li></ul>
-  <p>scan the code to open the songbook on your phone, tap <b>Connect</b> and leave your details. Someone from our team will be in touch.</p>
-  <div class="qr"><img src="../img/qr-songbook.png" alt="QR code for the songbook"><div><b>Songbook on your phone</b>Every carol’s words, tonight’s run sheet and the Connect form.</div></div>
-</div>
-<div class="foot"><img src="../img/shield.png" alt=""><div>Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div></div>
-</div></template>
 
-<template id="tYouth"><div class="pg yb">
-  <div class="top">
-    <img src="../img/shield.png" alt="The Salvation Army">
-    <div class="ask">Are you in</div>
-    <div class="yr">School<br>Years 5–8?</div>
-    <div class="new">Something new is coming for young people at Lakes Salvos in 2027.</div>
-  </div>
-  <div class="low">
-    <h2>Interested in a<br><span>youth program?</span></h2>
-    <div class="row">
-      <p>Games, food and friends, plus space to explore big questions about life, purpose and Jesus. Register your interest and we’ll keep you in the loop.</p>
-      <figure><img src="../img/qr-youth.png" alt="QR code to register interest"><figcaption>Scan to register interest</figcaption></figure>
+
+
+
+
+<template id="tBack"><div class="pg bk">
+  <div class="wl">
+    <h2 class="ph">Welcome</h2>
+    <p>We’re so glad you’re here. Tonight is our gift to the community: food, fun and carols together as we celebrate the birth of Jesus.</p>
+    <h2 class="ph" style="margin-top:6mm">Connect with Lakes</h2>
+    <div class="qrrow">
+      <p>Lakes Salvos is a church community in Bolton Point all about fun, family and faith. Want a chat, prayer or to get involved? Scan to open the songbook on your phone, tap <b>Connect</b> and leave your details.</p>
+      <figure><img src="../img/qr-songbook.png" alt="QR code for the songbook"><figcaption>Songbook &amp; Connect</figcaption></figure>
     </div>
-    <div class="tags">Food · Fun · Friends · Faith</div>
   </div>
+  <div class="yb">
+    <div class="ask">Are you in</div>
+    <div class="yr">School Years 5–8?</div>
+    <div class="qrrow">
+      <p><b>Interested in a youth program?</b> Something new is coming for young people at Lakes Salvos in 2027. Food, fun, friends and faith.</p>
+      <figure><img src="../img/qr-youth.png" alt="QR code to register interest"><figcaption>Register interest</figcaption></figure>
+    </div>
+  </div>
+  <div class="ft"><img src="../img/shield.png" alt="">Lakes Salvos, The Salvation Army · 156 Bay Road, Bolton Point NSW</div>
 </div></template>
 
 <script>
@@ -217,7 +227,6 @@ function build(songs){
   const pages=[];
   const add=pg=>{reading.appendChild(pg);pages.push(pg);return pg};
   add(fromTpl('tCover'));
-  const ct=add(fromTpl('tContents'));
   const starts=[];
   let pg=add(songPage()),body=pg.querySelector('.body');
   songs.forEach((s,i)=>{
@@ -238,23 +247,12 @@ function build(songs){
     });
     starts.push(start);
   });
-  // pad so the total is a multiple of 4 (with connect page + back cover still to come)
-  let total=pages.length+2;
-  const pad=(4-total%4)%4;
-  for(let i=0;i<pad;i++){
-    const f=el('div','pg');
-    if(i===0){f.classList.add('fill');f.appendChild(el('div','big','Merry Christmas'));f.appendChild(el('div','sm','from all of us at Lakes Salvos'))}
-    else{f.classList.add('notes');const b=el('div','body');b.appendChild(el('h2','ph','Notes'));for(let j=0;j<16;j++)b.appendChild(el('div','line'));f.appendChild(b)}
-    add(f);
-  }
-  add(fromTpl('tConnect'));
-  add(fromTpl('tYouth'));
+  // pad so the total (with the back page) is a multiple of 4
+  const pad=(4-(pages.length+1)%4)%4;
+  for(let i=0;i<pad;i++){const f=el('div','pg fill');f.appendChild(el('div','big','Merry Christmas'));f.appendChild(el('div','sm','from all of us at Lakes Salvos'));add(f)}
+  add(fromTpl('tBack'));
   const N=pages.length;
-  // page numbers (not on covers)
-  pages.forEach((p,i)=>{if(i>0&&i<N-1)p.appendChild(el('div','num',String(i+1)))});
-  // contents
-  const toc=ct.querySelector('#toc');
-  songs.forEach((s,i)=>{const li=el('li');li.appendChild(el('span','n',String(i+1)));li.appendChild(el('span','t',s.title));li.appendChild(el('span','p',String(starts[i])));toc.appendChild(li)});
+  pages.forEach((p,i)=>{if(i>0&&i<N-1&&!p.classList.contains('fill'))p.appendChild(el('div','num',String(i+1)))});
   // imposition for a folded booklet: sheet k front [N-2k, 2k+1], back [2k+2, N-2k-1]
   const clones=pages.map(p=>p.cloneNode(true));
   for(let k=0;k<N/4;k++){
@@ -264,8 +262,10 @@ function build(songs){
     });
   }
   status.textContent=`${N} pages · ${N/4} A4 sheets per booklet · ${N/4*100} sheets for 100 copies`;
+  const fills=pages.filter(p=>p.classList.contains('fill')).length;
   const overflow=pages.filter(p=>{const b=p.querySelector('.body');return b&&over(b)});
   if(overflow.length)status.textContent+=` · check page ${overflow.map(p=>pages.indexOf(p)+1).join(', ')}: text runs long`;
+  return {N,fills};
 }
 
 document.getElementById('printBtn').onclick=()=>window.print();
@@ -274,7 +274,13 @@ vb.onclick=()=>{const on=document.body.classList.toggle('read');vb.setAttribute(
 
 document.body.classList.add('read'); // measure in reading layout
 fetch('../songs.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
-  .then(t=>document.fonts.ready.then(()=>{build(parseSongs(t));document.body.classList.remove('read')}))
+  .then(t=>document.fonts.ready.then(()=>{
+    const songs=parseSongs(t),sizes=[10,9.8,9.6,9.4,9.2];let best=null;
+    for(const sz of sizes){document.body.style.fontSize=sz+'pt';const r=build(songs);
+      if(!best||r.N<best.N)best={sz,N:r.N};if(r.fills===0)break}
+    document.body.style.fontSize=best.sz+'pt';build(songs);
+    status.textContent+=` · lyrics at ${best.sz}pt`;
+    document.body.classList.remove('read')}))
   .catch(()=>{status.textContent='Couldn’t load the songs. Check your connection and reload.'});
 }
 </script>
