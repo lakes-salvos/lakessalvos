@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas at Lakes Salvos printed songbook</title>
+<meta name="claude:search" content="A print-ready A5 carols songbook laid out for folding from double-sided A4. It builds a cover, contents, every carol's words, a connect page and a youth program back cover, then orders the pages so they fold into a booklet. Festive red and white design with a garland cover; print it straight from the browser.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Archivo:wdth,wght@125,800;125,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm community carols booklet, readable at dusk for all ages.
+   IDEA: the order of service handed out at the gate.
+   PICTURE: flyer garland and red title on the cover; clean white song pages.
+   COLOUR and TYPE: Christmas red #b80f1a, ink #1d1414, gold #c9962a; Montserrat heavy + Inter. Back cover in the youth coral/black.
+   LAYOUT: A5 pages (148.5 x 210 mm), imposed two-up on A4 landscape for a folded booklet. */
+:root{--red:#b80f1a;--ink:#1d1414;--soft:#5d4b48;--gold:#c9962a;--coral:#ff3b3b;--k:#0d0d0d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#d9d4cf;color:var(--ink);font:10pt/1.32 Inter,system-ui,sans-serif}
+@page{size:297mm 210mm;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{position:sticky;top:0;z-index:5;background:#1d1414;color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font:500 14px/1.4 Inter,sans-serif}
+.bar b{font-family:Montserrat,sans-serif;font-weight:800}
+.bar button{appearance:none;border:0;border-radius:10px;height:40px;padding:0 16px;font:700 14px/1 Inter,sans-serif;cursor:pointer;background:#ffffff22;color:#fff}
+.bar button.go{background:#e9b949;color:#1d1414}
+.bar button[aria-pressed=true]{background:#fff;color:#1d1414}
+.bar .how{flex-basis:100%;color:#e7d8d3;font-size:13px}
+.bar .status{color:#e9b949}
+
+#sheets{padding:20px 0 60px;display:grid;gap:22px;justify-content:center}
+.sheet{width:297mm;height:210mm;background:#fff;display:flex;box-shadow:0 6px 24px #0003;position:relative}
+.sheet::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #e4dcd8}
+.sheet .tag{position:absolute;top:-18px;left:0;font:600 12px/1 Inter,sans-serif;color:#5d4b48}
+#reading{display:none;padding:20px 0 60px;grid-template-columns:repeat(auto-fill,148.5mm);gap:18px;justify-content:center}
+body.read #reading{display:grid}body.read #sheets{display:none}
+
+.pg{width:148.5mm;height:210mm;flex:none;position:relative;overflow:hidden;background:#fff;padding:13mm 13mm 16mm}
+#reading .pg{box-shadow:0 6px 24px #0003}
+.pg .num{position:absolute;left:0;right:0;bottom:7mm;text-align:center;font:600 8pt/1 Inter,sans-serif;color:#8a7a77}
+.body{height:181mm;overflow:hidden}
+
+@media print{
+  body{background:#fff}
+  .bar,.sheet .tag,#reading{display:none!important}
+  #sheets{display:block!important;padding:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet::after{display:none}
+  body.read #sheets{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>Printed songbook</b>
+  <button class="go" id="printBtn" type="button">Print booklet</button>
+  <button id="viewBtn" type="button" aria-pressed="false">Show pages in reading order</button>
+  <span class="status" id="status">Building the booklet…</span>
+  <div class="how">Print on A4, <b>double-sided, flip on short edge</b>, at <b>actual size / 100%</b>. Then fold each stack of sheets in half and staple on the fold. The words come from songs.txt, so reload this page after any song change before printing.</div>
+</div>
+
+<div id="sheets"></div>
+<div id="reading"></div>
+
+<!-- ============ PAGE TEMPLATES ============ -->
+<style>
+/* cover */
+.cover{padding:0}
+.cover .top{background:linear-gradient(#cf1420,#a50d17);height:118mm;text-align:center;color:#fff;position:relative}
+.cover .top img.g{display:block;width:100%;height:24mm;object-fit:cover;object-position:top}
+.cover h1{margin:8mm 0 0;font:900 40pt/1 Montserrat,sans-serif;letter-spacing:-.01em}
+.cover .at{font:900 19pt/1.05 Montserrat,sans-serif;margin-top:3mm;color:#ffe7e2;letter-spacing:.03em}
+.cover .date{display:inline-block;margin-top:9mm;background:#fff;color:var(--red);font:900 15pt/1 Montserrat,sans-serif;padding:3.5mm 6mm;border-radius:3mm}
+.cover .low{padding:12mm 13mm 0;text-align:center}
+.cover .low .kind{font:800 22pt/1.1 Montserrat,sans-serif;color:var(--ink)}
+.cover .low .addr{margin-top:4mm;font:600 11pt/1.4 Inter,sans-serif;color:var(--soft)}
+.cover .low img{width:22mm;height:auto;margin-top:12mm}
+.cover .low .who{font:600 9pt/1.3 Inter,sans-serif;color:var(--soft);margin-top:3mm}
+
+/* contents */
+.ct h2,.pg h2.ph{font:900 20pt/1.05 Montserrat,sans-serif;color:var(--red);margin:0 0 4mm}
+.ct p{margin:0 0 3mm;color:var(--soft)}
+.ct ol{list-style:none;margin:6mm 0 0;padding:0;border-top:1.2pt solid var(--ink)}
+.ct li{display:flex;align-items:baseline;gap:3mm;padding:2.1mm 0;border-bottom:.6pt solid #e2d8d4;font-size:10.5pt}
+.ct li .n{font:800 10pt/1 Montserrat,sans-serif;color:var(--red);width:6mm;flex:none}
+.ct li .t{flex:1;font-weight:600}
+.ct li .p{font:700 9.5pt/1 Inter,sans-serif;color:var(--soft)}
+
+/* songs */
+.song{margin:0 0 5mm}
+.song+.song{border-top:.8pt solid #e2d8d4;padding-top:4mm}
+.song h3{margin:0;font:800 14pt/1.12 Montserrat,sans-serif;color:var(--red);display:flex;gap:2.5mm;align-items:baseline}
+.song h3 .n{font-size:10pt;color:var(--gold)}
+.song .by{font-size:8pt;color:#8a7a77;margin:1mm 0 0}
+.part{margin:2.6mm 0 0;break-inside:avoid}
+.part .lab{font:700 7pt/1 Inter,sans-serif;color:#8a7a77;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.2mm}
+.part p{margin:0;white-space:pre-line}
+.part.ch p{font-style:italic;padding-left:4mm;border-left:none}
+.cont{margin:0 0 2mm;font:700 9pt/1 Inter,sans-serif;color:#8a7a77}
+
+/* filler */
+.fill{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fill .big{font:900 26pt/1.05 Montserrat,sans-serif;color:var(--red)}
+.fill .sm{margin-top:4mm;color:var(--soft);font-size:11pt}
+.notes .line{border-bottom:.6pt solid #d9cfcb;height:9mm}
+
+/* connect */
+.cn h2{margin-top:2mm}
+.cn p{margin:0 0 3.5mm;font-size:11pt;line-height:1.45}
+.cn ul{margin:0 0 5mm;padding-left:5mm;font-size:11pt;line-height:1.6}
+.cn .qr{display:flex;gap:6mm;align-items:center;margin-top:7mm;padding:5mm;border:1pt solid #e2d8d4;border-radius:3mm}
+.cn .qr img{width:34mm;height:34mm;flex:none}
+.cn .qr b{display:block;font:800 13pt/1.15 Montserrat,sans-serif;color:var(--red);margin-bottom:2mm}
+.cn .foot{position:absolute;left:13mm;right:13mm;bottom:14mm;display:flex;gap:4mm;align-items:center;color:var(--soft);font-size:9pt}
+.cn .foot img{width:12mm;height:auto}
+
+/* youth back cover */
+.yb{padding:0;font-family:Inter,sans-serif}
+.yb .top{background:var(--coral);height:112mm;padding:11mm 13mm 0;position:relative}
+.yb .top img{width:24mm;height:auto;display:block}
+.yb .ask{font:800 13pt/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#f4f3ef;margin-top:12mm}
+.yb .yr{font:900 30pt/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--k);margin-top:3mm;letter-spacing:-.02em}
+.yb .new{font:700 11pt/1.35 Inter,sans-serif;color:#f4f3ef;margin-top:5mm}
+.yb .low{padding:9mm 13mm 0}
+.yb h2{margin:0;font:900 15pt/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--k)}
+.yb h2 span{color:#d42a2a}
+.yb .row{display:flex;gap:6mm;align-items:flex-start;margin-top:5mm}
+.yb .row p{margin:0;flex:1;font-size:10.5pt;line-height:1.5;color:#333}
+.yb .row figure{margin:0;width:32mm;flex:none;text-align:center}
+.yb .row img{width:32mm;height:32mm;display:block}
+.yb figcaption{font:800 7.5pt/1.3 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#d42a2a;margin-top:2mm}
+.yb .tags{font:800 8.5pt/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;color:var(--k);margin-top:6mm}
+</style>
+
+<template id="tCover"><div class="pg cover">
+  <div class="top">
+    <img class="g" src="../img/garland.webp" alt="">
+    <h1>CHRISTMAS</h1>
+    <div class="at">AT LAKES SALVOS</div>
+    <div class="date">SUNDAY 20 DECEMBER</div>
+  </div>
+  <div class="low">
+    <div class="kind">Carols songbook</div>
+    <div class="addr">156 Bay Road, Bolton Point</div>
+    <img src="../img/shield.png" alt="The Salvation Army">
+    <div class="who">Lakes Salvos, The Salvation Army</div>
+  </div>
+</div></template>
+
+<template id="tContents"><div class="pg ct"><div class="body">
+  <h2>Welcome</h2>
+  <p>We’re so glad you’re here. Tonight is our gift to the community: food, fun and carols together as we celebrate the birth of Jesus.</p>
+  <p>The words to every carol are in this booklet. Sing as loud (or as softly) as you like.</p>
+  <ol id="toc"></ol>
+</div></div></template>
+
+<template id="tConnect"><div class="pg cn"><div class="body">
+  <h2 class="ph">Connect with Lakes</h2>
+  <p>Lakes Salvos is a church community in Bolton Point that’s all about fun, family and faith. Whoever you are, you’re welcome here.</p>
+  <p>If you’d like to:</p>
+  <ul><li>have a chat with someone from Lakes</li><li>be prayed for</li><li>get involved</li></ul>
+  <p>scan the code to open the songbook on your phone, tap <b>Connect</b> and leave your details. Someone from our team will be in touch.</p>
+  <div class="qr"><img src="../img/qr-songbook.png" alt="QR code for the songbook"><div><b>Songbook on your phone</b>Every carol’s words, tonight’s run sheet and the Connect form.</div></div>
+</div>
+<div class="foot"><img src="../img/shield.png" alt=""><div>Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div></div>
+</div></template>
+
+<template id="tYouth"><div class="pg yb">
+  <div class="top">
+    <img src="../img/shield.png" alt="The Salvation Army">
+    <div class="ask">Are you in</div>
+    <div class="yr">School<br>Years 5–8?</div>
+    <div class="new">Something new is coming for young people at Lakes Salvos in 2027.</div>
+  </div>
+  <div class="low">
+    <h2>Interested in a<br><span>youth program?</span></h2>
+    <div class="row">
+      <p>Games, food and friends, plus space to explore big questions about life, purpose and Jesus. Register your interest and we’ll keep you in the loop.</p>
+      <figure><img src="../img/qr-youth.png" alt="QR code to register interest"><figcaption>Scan to register interest</figcaption></figure>
+    </div>
+    <div class="tags">Food · Fun · Friends · Faith</div>
+  </div>
+</div></template>
+
+<script>
+{
+const slug=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function parseSongs(txt){
+  const out=[];let song=null,part=null,lastChorus='';
+  const close=()=>{if(part&&song){const body=part.lines.join('\n').trim();
+    if(/^chorus/i.test(part.label)){if(body)lastChorus=body;const t=body||lastChorus;if(t)song.parts.push({label:part.label,text:t,ch:true})}
+    else if(body)song.parts.push({label:part.label,text:body,ch:false})}part=null};
+  for(const raw of txt.split(/\r?\n/)){
+    const line=raw.replace(/\s+$/,'');
+    if(line.trim().startsWith('//'))continue;
+    if(line.startsWith('## ')){close();part={label:line.slice(3).trim(),lines:[]};continue}
+    const tag=line.trim().match(/^\[(.+)\]$/);if(tag&&song){close();part={label:tag[1].trim(),lines:[]};continue}
+    if(line.startsWith('# ')){close();lastChorus='';song={title:line.slice(2).trim(),by:'',parts:[]};song.id=slug(song.title);out.push(song);continue}
+    if(line.startsWith('> ')&&song&&!part){song.by=line.slice(2).trim();continue}
+    if(song&&!part){if(!line.trim())continue;part={label:'',lines:[]}}
+    if(part)part.lines.push(line);
+  }
+  close();return out;
+}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const fromTpl=id=>document.getElementById(id).content.firstElementChild.cloneNode(true);
+const reading=document.getElementById('reading'),sheets=document.getElementById('sheets'),status=document.getElementById('status');
+
+function songPage(){const pg=el('div','pg');pg.appendChild(el('div','body'));reading.appendChild(pg);return pg}
+const over=b=>b.scrollHeight>b.clientHeight+1;
+
+function build(songs){
+  reading.innerHTML='';sheets.innerHTML='';
+  const pages=[];
+  const add=pg=>{reading.appendChild(pg);pages.push(pg);return pg};
+  add(fromTpl('tCover'));
+  const ct=add(fromTpl('tContents'));
+  const starts=[];
+  let pg=add(songPage()),body=pg.querySelector('.body');
+  songs.forEach((s,i)=>{
+    let box=el('section','song');
+    const h=el('h3');h.appendChild(el('span','n',String(i+1)));h.appendChild(el('span','',s.title));box.appendChild(h);
+    if(s.by)box.appendChild(el('div','by',s.by));
+    body.appendChild(box);
+    let start=pages.length,hasPart=false;
+    s.parts.forEach(pt=>{
+      const d=el('div','part'+(pt.ch?' ch':''));if(pt.label)d.appendChild(el('div','lab',pt.label));d.appendChild(el('p','',pt.text));
+      box.appendChild(d);
+      if(!over(body))return void(hasPart=true);
+      d.remove();
+      pg=add(songPage());body=pg.querySelector('.body');
+      if(!hasPart){box.remove();body.appendChild(box);start=pages.length}
+      else{box=el('section','song');box.appendChild(el('div','cont',s.title+' (continued)'));body.appendChild(box)}
+      box.appendChild(d);hasPart=true;
+    });
+    starts.push(start);
+  });
+  // pad so the total is a multiple of 4 (with connect page + back cover still to come)
+  let total=pages.length+2;
+  const pad=(4-total%4)%4;
+  for(let i=0;i<pad;i++){
+    const f=el('div','pg');
+    if(i===0){f.classList.add('fill');f.appendChild(el('div','big','Merry Christmas'));f.appendChild(el('div','sm','from all of us at Lakes Salvos'))}
+    else{f.classList.add('notes');const b=el('div','body');b.appendChild(el('h2','ph','Notes'));for(let j=0;j<16;j++)b.appendChild(el('div','line'));f.appendChild(b)}
+    add(f);
+  }
+  add(fromTpl('tConnect'));
+  add(fromTpl('tYouth'));
+  const N=pages.length;
+  // page numbers (not on covers)
+  pages.forEach((p,i)=>{if(i>0&&i<N-1)p.appendChild(el('div','num',String(i+1)))});
+  // contents
+  const toc=ct.querySelector('#toc');
+  songs.forEach((s,i)=>{const li=el('li');li.appendChild(el('span','n',String(i+1)));li.appendChild(el('span','t',s.title));li.appendChild(el('span','p',String(starts[i])));toc.appendChild(li)});
+  // imposition for a folded booklet: sheet k front [N-2k, 2k+1], back [2k+2, N-2k-1]
+  const clones=pages.map(p=>p.cloneNode(true));
+  for(let k=0;k<N/4;k++){
+    [[N-2*k,2*k+1,'front'],[2*k+2,N-2*k-1,'back']].forEach(([a,b,side])=>{
+      const sh=el('div','sheet');sh.appendChild(el('div','tag',`Sheet ${k+1} · ${side}`));
+      sh.appendChild(clones[a-1]);sh.appendChild(clones[b-1]);sheets.appendChild(sh);
+    });
+  }
+  status.textContent=`${N} pages · ${N/4} A4 sheets per booklet · ${N/4*100} sheets for 100 copies`;
+  const overflow=pages.filter(p=>{const b=p.querySelector('.body');return b&&over(b)});
+  if(overflow.length)status.textContent+=` · check page ${overflow.map(p=>pages.indexOf(p)+1).join(', ')}: text runs long`;
+}
+
+document.getElementById('printBtn').onclick=()=>window.print();
+const vb=document.getElementById('viewBtn');
+vb.onclick=()=>{const on=document.body.classList.toggle('read');vb.setAttribute('aria-pressed',on);vb.textContent=on?'Show printing layout':'Show pages in reading order'};
+
+document.body.classList.add('read'); // measure in reading layout
+fetch('../songs.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
+  .then(t=>document.fonts.ready.then(()=>{build(parseSongs(t));document.body.classList.remove('read')}))
+  .catch(()=>{status.textContent='Couldn’t load the songs. Check your connection and reload.'});
+}
+</script>
+</body>
+</html>
