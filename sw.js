@@ -1,6 +1,6 @@
 // Offline support for the Lakes Salvos songbook.
 // Network first (so updates always come through when there's signal), cache as a fallback.
-const CACHE = 'lakes-carols-v3';
+const CACHE = 'lakes-carols-v4';
 const CORE = [
   './', 'index.html', 'songs.txt', 'config.js', 'manifest.webmanifest',
   'img/garland.webp', 'img/r.png', 'img/shield.png', 'img/icon-192.png',

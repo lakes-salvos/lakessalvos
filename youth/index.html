@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recruits Lakes Youth</title>
-<meta name="claude:search" content="A sign-up page for a Wednesday afternoon youth program for school years 5 to 8. It gives the day, time and place, a short welcome, and a form for a parent or guardian to register a young person's interest. Bold black and coral street-style design with a blackletter R logo.">
-<meta name="description" content="Recruits Lakes Youth: Wednesdays 3:30–5:30pm during school terms for Years 5–8 at Lakes Salvos, starting Term 1, 2027. Register your interest.">
+<title>Youth program at Lakes Salvos</title>
+<meta name="claude:search" content="A sign-up page asking young people in school years 5 to 8 whether they are interested in a new youth program starting in 2027. It gives a short welcome and a form for a parent or guardian to register interest. Bold coral and black poster-style design with large type.">
+<meta name="description" content="In School Years 5–8? Something new for young people is coming to Lakes Salvos in 2027. Register your interest.">
 <meta name="theme-color" content="#ff3b3b">
-<link rel="icon" type="image/png" href="../img/r.png">
-<link rel="apple-touch-icon" href="../img/r.png">
+<link rel="icon" type="image/png" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@125,700;125,800;125,900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: upbeat, welcoming, a bit street — speaks to parents and their kids.
-   IDEA: the Recruits prospectus cover, as a one-page sign-up.
-   PICTURE: big white blackletter R on a coral field, then a black stamp with the name.
+   IDEA: a bold poster question, as a one-page sign-up.
+   PICTURE: the shield and a huge question on a coral field, then a black stamp.
    COLOUR and TYPE: coral #ff3b3b, near-black #0d0d0d, off-white #f4f3ef; Archivo wide black + Inter.
    LAYOUT: single column, max 640px, details card, then the form. */
 :root{color-scheme:dark;--k:#0d0d0d;--coral:#ff3b3b;--off:#f4f3ef;--card:#161616;--line:#333;--soft:#cfccc5}
@@ -30,17 +30,23 @@ body{margin:0;background:var(--k);color:var(--off);font:16px/1.55 Inter,system-u
 <body>
 
 <style>
-.rh{background:var(--coral);padding:calc(env(safe-area-inset-top) + 40px) 0 0;text-align:center;overflow:hidden}
-.rh img{width:min(62vw,280px);height:auto;display:block;margin:0 auto;filter:brightness(0) invert(1) drop-shadow(0 10px 0 #0002)}
+.rh{background:var(--coral);padding:calc(env(safe-area-inset-top) + 28px) 0 0;overflow:hidden}
+.rh .shield{width:84px;height:auto;display:block}
+.rh .ask{font:800 clamp(18px,5vw,24px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--off);margin-top:34px}
+.rh .big{font-size:clamp(40px,12.5vw,64px);color:var(--k);margin-top:10px;line-height:.95}
 .stamp{background:var(--k);margin-top:36px;padding:28px 0 6px;text-align:left}
 .stamp h1{font-size:clamp(34px,10.5vw,58px)}
 .lbl{font:700 11px/1 Archivo,sans-serif;font-stretch:125%;color:var(--coral);letter-spacing:.32em;text-transform:uppercase;margin-top:16px}
 </style>
 <header class="rh">
-  <img src="../img/r.png" alt="Recruits">
+  <div class="wrap">
+    <img class="shield" src="../img/shield.png" alt="The Salvation Army">
+    <div class="ask">Are you in</div>
+    <h1 class="rx big">School<br>Years 5–8?</h1>
+  </div>
   <div class="stamp"><div class="wrap">
-    <h1 class="rx">Recruits<br>Lakes Youth</h1>
-    <div class="lbl">Launching Term 1, 2027</div>
+    <h2 class="rx" style="font-size:clamp(24px,7vw,34px);margin:0">Interested in a <span style="color:var(--coral)">youth program?</span></h2>
+    <div class="lbl">Something new · Lakes Salvos · 2027</div>
   </div></div>
 </header>
 
@@ -54,13 +60,11 @@ h2.rx{font-size:clamp(24px,7vw,34px);margin:34px 0 10px}
 </style>
 <main class="wrap">
   <div class="facts">
-    <div><small>When</small><b>Wednesdays (during school terms)</b></div>
-    <div><small>Time</small><b>3:30–5:30pm</b></div>
+    <div><small>Who</small><b>School Years 5–8</b></div>
     <div><small>Where</small><b>Lakes Salvos, 156 Bay Road, Bolton Point</b></div>
-    <div><small>Who</small><b>Years 5–8</b></div>
-    <div><small>Starts</small><b>Term 1, 2027</b></div>
+    <div><small>When</small><b>Starting in 2027</b></div>
   </div>
-  <p class="lead">Recruits Lakes Youth is a new Wednesday afternoon program (3:30–5:30pm) for Years 5–8 at Lakes Salvos, starting Term 1, 2027. We don’t do boring: expect food, fun, friends and plenty of laughs.</p>
+  <p class="lead">We’re starting something new for young people in School Years 5–8 at Lakes Salvos in 2027. Expect food, fun and friends.</p>
   <p class="lead">We’re a church, and faith is part of who we are, so along the way we’ll explore big questions about life, purpose and Jesus in a way that’s relaxed, welcoming and open to everyone, whatever their background or beliefs. Leave your details and we’ll keep you in the loop.</p>
 
 <style>
@@ -92,13 +96,13 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
     <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
     <label>Email<input name="email" type="email" autocomplete="email"></label>
     <label>Anything we should know? <span class="opt">(optional)</span><textarea name="message"></textarea></label>
-    <label class="chk"><input type="checkbox" name="consent" required>I’m the parent or guardian and I’m happy for Lakes Salvos to contact me about Recruits.</label>
+    <label class="chk"><input type="checkbox" name="consent" required>I’m the parent or guardian and I’m happy for Lakes Salvos to contact me about the youth program.</label>
     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
     <p class="err" aria-live="polite"></p>
     <button class="go" type="submit">I’m interested</button>
   </form>
-  <div class="done" role="status"><h3 class="rx" style="font-size:22px">You’re in, <span class="who"></span>.</h3><p>Thanks! We’ll be in touch with everything you need before Term 1.</p><p class="prev"></p></div>
-  <div class="foot">Recruits Lakes Youth is part of Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div>
+  <div class="done" role="status"><h3 class="rx" style="font-size:22px">You’re in, <span class="who"></span>.</h3><p>Thanks! We’ll be in touch as plans come together.</p><p class="prev"></p></div>
+  <div class="foot">Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div>
 </main>
 
 <script src="../config.js"></script>

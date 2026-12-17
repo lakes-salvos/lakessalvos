@@ -105,7 +105,7 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0;t
       </div>
     </div>
     <div class="promo">
-      <a class="pcard y" href="#youth"><img src="img/r.png" alt="Recruits logo"><div><h3>Recruits Lakes Youth</h3><p>Wednesdays after school for Years 5–8, launching Term 1, 2027</p></div><span class="arr">›</span></a>
+      <a class="pcard y" href="#youth"><div><h3>In School Years 5–8?</h3><p>Something new for young people is coming to Lakes Salvos in 2027</p></div><span class="arr">›</span></a>
       <a class="pcard c" href="#connect"><div><h3>Connect with Lakes</h3><p>Want a chat, prayer or to get involved? Let us know.</p></div><span class="arr">›</span></a>
     </div>
     <div class="foot"><img src="img/shield.png" alt="The Salvation Army"><div>Lakes Salvos, The Salvation Army<br>156 Bay Road, Bolton Point NSW</div></div>
@@ -197,11 +197,13 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
   </div>
 </section>
 
-<!-- ============ RECRUITS YOUTH ============ -->
+<!-- ============ YOUTH ============ -->
 <style>
 #v-youth{background:var(--k);color:var(--off);min-height:100vh}
-.rh{background:var(--coral);padding:calc(env(safe-area-inset-top) + 34px) 0 0;text-align:center;overflow:hidden}
-.rh img{width:min(62vw,280px);height:auto;display:block;margin:0 auto;filter:brightness(0) invert(1) drop-shadow(0 10px 0 #0002)}
+.rh{background:var(--coral);padding:calc(env(safe-area-inset-top) + 28px) 0 0;overflow:hidden}
+.rh .shield{width:84px;height:auto;display:block}
+.rh .ask{font:800 clamp(18px,5vw,24px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--off);margin-top:34px}
+.rh .big{font-size:clamp(40px,12.5vw,64px);color:var(--k);margin-top:10px;line-height:.95}
 .rh .stamp{background:var(--k);margin-top:34px;padding:28px 0 26px;text-align:left}
 .rx{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
 .rh h1{font-size:clamp(34px,10.5vw,58px);color:var(--off)}
@@ -223,21 +225,23 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 </style>
 <section class="view" id="v-youth">
   <div class="rh">
-    <img src="img/r.png" alt="Recruits">
+    <div class="wrap">
+      <img class="shield" src="img/shield.png" alt="The Salvation Army">
+      <div class="ask">Are you in</div>
+      <h1 class="rx big">School<br>Years 5–8?</h1>
+    </div>
     <div class="stamp"><div class="wrap">
-      <h1 class="rx">Recruits<br>Lakes Youth</h1>
-      <div class="lbl">Launching Term 1, 2027</div>
+      <h1 class="rx" style="font-size:clamp(24px,7vw,34px)">Interested in a <span style="color:var(--coral)">youth program?</span></h1>
+      <div class="lbl">Something new · Lakes Salvos · 2027</div>
     </div></div>
   </div>
   <div class="wrap">
     <div class="facts">
-      <div><small>When</small><b>Wednesdays (during school terms)</b></div>
-      <div><small>Time</small><b>3:30–5:30pm</b></div>
+      <div><small>Who</small><b>School Years 5–8</b></div>
       <div><small>Where</small><b>Lakes Salvos, 156 Bay Road, Bolton Point</b></div>
-      <div><small>Who</small><b>Years 5–8</b></div>
-      <div><small>Starts</small><b>Term 1, 2027</b></div>
+      <div><small>When</small><b>Starting in 2027</b></div>
     </div>
-    <p class="lead">Recruits Lakes Youth is a new Wednesday afternoon program (3:30–5:30pm) for Years 5–8 at Lakes Salvos, starting Term 1, 2027. We don’t do boring: expect food, fun, friends and plenty of laughs.</p>
+    <p class="lead">We’re starting something new for young people in School Years 5–8 at Lakes Salvos in 2027. Expect food, fun and friends.</p>
     <p class="lead">We’re a church, and faith is part of who we are, so along the way we’ll explore big questions about life, purpose and Jesus in a way that’s relaxed, welcoming and open to everyone, whatever their background or beliefs. Leave your details and we’ll keep you in the loop.</p>
     <h2 class="rx">Register interest</h2>
     <form id="fYouth" novalidate data-subject="Carols – Youth (Recruits)">
@@ -251,12 +255,12 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
       <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
       <label>Email<input name="email" type="email" autocomplete="email"></label>
       <label>Anything we should know? <span class="note" style="color:#9d9a94">(optional)</span><textarea name="message"></textarea></label>
-      <label class="chk consent"><input type="checkbox" name="consent" required>I’m the parent or guardian and I’m happy for Lakes Salvos to contact me about Recruits.</label>
+      <label class="chk consent"><input type="checkbox" name="consent" required>I’m the parent or guardian and I’m happy for Lakes Salvos to contact me about the youth program.</label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <p class="err" aria-live="polite"></p>
       <button class="go" type="submit">I’m interested</button>
     </form>
-    <div class="done" role="status"><h3 class="rx" style="font-size:22px">You’re in, <span class="who"></span>.</h3><p>Thanks! We’ll be in touch with everything you need before Term 1.</p><p class="prev"></p></div>
+    <div class="done" role="status"><h3 class="rx" style="font-size:22px">You’re in, <span class="who"></span>.</h3><p>Thanks! We’ll be in touch as plans come together.</p><p class="prev"></p></div>
     <div style="height:30px"></div>
   </div>
 </section>
@@ -275,7 +279,7 @@ body.yt .tabs{background:#0d0d0df2;border-color:#262626}
   <a href="#tonight" data-v="tonight"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Tonight</a>
   <a href="#songs" data-v="songs"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Carols</a>
   <a href="#connect" data-v="connect"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Connect</a>
-  <a href="#youth" data-v="youth"><svg viewBox="0 0 24 24"><path d="M5 20V8a4 4 0 0 1 4-4h4a4 4 0 0 1 0 8H9l7 8"/></svg>Youth</a>
+  <a href="#youth" data-v="youth"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><path d="M16 3.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v1"/></svg>Youth</a>
 </div></nav>
 
 <!-- ============ SAVE TO HOME SCREEN ============ -->
